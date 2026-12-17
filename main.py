@@ -59,7 +59,12 @@ MAX_CHARS = 200
 
 
 def validate_entry(entry: str) -> None:
-    """Raise ValueError unless the entry fits the bounty format."""
+    """Raise ValueError unless the entry fits the bounty format.
+
+    The word cap is checked on whitespace-split tokens, which counts
+    "5:58" and "a.m.," as separate words -- the same way a reader
+    scanning the note on the counter would count them.
+    """
     if not entry.strip():
         raise ValueError("entry must not be empty")
     if "\n" in entry or "\r" in entry:
